@@ -1,0 +1,39 @@
+:root {
+    --primary-color: blue;
+    --secondary-color: green;
+    --header-font: Arial, Helvetica, sans-serif;
+    --primary-font: Arial, Helvetica, sans-serif;
+}
+
+nav {
+    padding: 20px 0px;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    a {
+        color: white;
+        text-decoration: none;
+    }
+}
+
+h1, h2 {
+    text-align: center;
+    font-family: var(--header-font);
+}
+
+body {
+    margin: 0 auto;
+}
+
+p {
+    font-family: var(--primary-font);
+}
+
+footer {
+    padding: 40px 0px;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
