@@ -138,15 +138,16 @@ function applySharedBuild(items, survivors) {
 
   if (survivorName && !survivor) {
     trackerStatus.textContent = "The survivor in this link is not recognized.";
-  } else if (validItems.length < itemNames.length) {
-    trackerStatus.textContent = "Some items in this link were not recognized.";
   } else if (itemNames.length > maxItems) {
     trackerStatus.textContent = "Only the first four linked items were selected.";
+  } else if (validItems.length < itemNames.length) {
+    trackerStatus.textContent = "Some items in this link were not recognized.";
   } else {
     trackerStatus.textContent = "Shared build loaded from the link.";
   }
 }
 
+// Load the catalog before applying any shared build from the URL.
 async function loadSelectableOptions() {
   tracker.setAttribute("aria-busy", "true");
   trackerStatus.textContent = "Loading survivors and items…";
@@ -217,6 +218,7 @@ document.getElementById("clear-build").addEventListener("click", () => {
   trackerStatus.textContent = "Selections cleared.";
 });
 
+// Build a share link from the current survivor and item selections.
 document.getElementById("share-build").addEventListener("click", async () => {
   const survivor = form.querySelector('input[name="survivor"]:checked');
   if (!survivor) {
