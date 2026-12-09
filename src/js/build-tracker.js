@@ -299,11 +299,13 @@ function renderSavedBuilds() {
     const loadButton = document.createElement("button");
     loadButton.type = "button";
     loadButton.textContent = "Edit this build";
+    loadButton.setAttribute("aria-label", "Edit " + (build["build-name"] || "untitled") + " build");
     loadButton.addEventListener("click", () => loadBuild(build));
 
     const removeButton = document.createElement("button");
     removeButton.type = "button";
     removeButton.textContent = "Remove build";
+    removeButton.setAttribute("aria-label", "Remove " + (build["build-name"] || "untitled") + " build");
     removeButton.addEventListener("click", () => removeBuild(build.id));
 
     details.append(summary, description, survivor, itemList, loadButton, removeButton);
