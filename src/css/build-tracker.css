@@ -204,3 +204,42 @@ legend {
     grid-column: 1 / -1;
   }
 }
+#build-form > fieldset:first-child {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+#item-filter-status,
+#share-status {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+#share-url {
+  width: 100%;
+  min-height: var(--control-min-height);
+  padding: var(--control-padding-block) var(--control-padding-inline);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+#build-list details {
+  width: 100%;
+}
+
+#build-list summary {
+  min-height: var(--control-min-height);
+  padding: var(--space-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+#build-list details button {
+  margin: 0 var(--space-sm) var(--space-sm) 0;
+}
+
+#build-list li {
+  list-style: none;
+}
