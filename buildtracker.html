@@ -22,21 +22,63 @@
     </header>
     <main>
       <h2>Main Heading</h2>
-      <p class="description">This is a simple build tracker for Risk Of Rain 2.</p>
+      <p class="description">
+        This is a simple build tracker for Risk Of Rain 2.
+      </p>
       <section id="build-tracker">
         <form id="build-form">
           <label for="build-name">Build Name:</label>
           <input type="text" id="build-name" name="build-name" required />
-          <label for="build-description">Build Description (Max 150 chars):</label>
-          <textarea id="build-description" name="build-description" maxlength="150" required></textarea>
-           <small id="charCounter">150 characters remaining</small>
+          <label for="build-description"
+            >Build Description (Max 150 chars):</label
+          >
+          <textarea
+            id="build-description"
+            name="build-description"
+            maxlength="150"
+            required
+          ></textarea>
+          <small id="charCounter">150 characters remaining</small>
           <button type="submit">Add Build</button>
+
+          <fieldset>
+            <legend>Choose a survivor</legend>
+            <ul id="survivor-list" class="item-list"></ul>
+          </fieldset>
+          <label for="item-search">Search by name</label>
+          <input id="item-search" type="search" />
+
+          <label for="item-rarity">Filter by rarity</label>
+          <select id="item-rarity">
+            <option value="">All rarities</option>
+            <option value="common">Common</option>
+            <option value="uncommon">Uncommon</option>
+            <option value="void">Void</option>
+            <option value="lunar">Lunar</option>
+            <option value="equipment">Equipment</option>
+            <option value="legendary">Legendary</option>
+            <option value="boss">Boss</option>
+          </select>
+
+          <label for="item-sort">Sort by name</label>
+          <select id="item-sort">
+            <option value="asc">A–Z</option>
+            <option value="desc">Z–A</option>
+          </select>
+          <fieldset>
+            <legend>Choose items for your build</legend>
+            <ul id="item-list" class="item-list"></ul>
+          </fieldset>
+
+          <p id="item-count" aria-live="polite"></p>
+          <button class="button" id="clear-build" type="button">
+            Clear selections
+          </button>
+          <p id="tracker-status" role="status"></p>
         </form>
         <ul id="build-list"></ul>
       </section>
     </main>
-    <footer>
-      Footer
-    </footer>
+    <footer>Footer</footer>
   </body>
 </html>
