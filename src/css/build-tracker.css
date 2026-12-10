@@ -90,6 +90,57 @@ legend {
   overflow-wrap: anywhere;
 }
 
+.item-option,
+#survivor-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.option-description {
+  grid-column: 1 / -1;
+  margin: var(--space-sm) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.item-quantity {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.item-quantity > span {
+  margin-right: var(--space-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.quantity-button {
+  width: 2.25rem;
+  min-height: 2.25rem;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.quantity-input {
+  width: 4rem;
+  min-height: 2.25rem;
+  text-align: center;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
 #item-list li {
   --item-border-color: var(--rarity-default);
   border: var(--border-width-strong) solid var(--item-border-color);

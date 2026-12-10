@@ -32,7 +32,15 @@ export function populateRarityFilter(items, raritySelect) {
 export function renderCheckboxList(
   list,
   entries,
-  { name, getValue, getLabel, getSearchName, getRarity, getRarityLabel },
+  {
+    name,
+    getValue,
+    getLabel,
+    getSearchName,
+    getRarity,
+    getRarityLabel,
+    getDescription,
+  },
 ) {
   list.replaceChildren();
 
@@ -76,6 +84,61 @@ export function renderCheckboxList(
     }
 
     li.append(checkbox, label);
+
+    if (getDescription) {
+      const description = document.createElement("p");
+      description.className = "option-description";
+      description.textContent = getDescription(entry);
+      li.appendChild(description);
+    }
+
+    if (name === "items") {
+      li.classList.add("item-option");
+      const quantity = document.createElement("div");
+      quantity.className = "item-quantity";
+      quantity.hidden = true;
+
+      const quantityLabel = document.createElement("span");
+      quantityLabel.textContent = "Quantity";
+      const decrease = document.createElement("button");
+      decrease.type = "button";
+      decrease.className = "quantity-button";
+      decrease.textContent = "−";
+      decrease.setAttribute("aria-label", "Decrease " + getLabel(entry) + " quantity");
+      const quantityInput = document.createElement("input");
+      quantityInput.type = "number";
+      quantityInput.className = "quantity-input";
+      quantityInput.min = "1";
+      quantityInput.max = "20";
+      quantityInput.value = "1";
+      quantityInput.setAttribute("aria-label", getLabel(entry) + " quantity");
+      quantityInput.dataset.itemName = getValue(entry);
+      const increase = document.createElement("button");
+      increase.type = "button";
+      increase.className = "quantity-button";
+      increase.textContent = "+";
+      increase.setAttribute("aria-label", "Increase " + getLabel(entry) + " quantity");
+
+      const updateQuantityVisibility = () => {
+        quantity.hidden = !checkbox.checked;
+      };
+      checkbox.addEventListener("change", updateQuantityVisibility);
+      decrease.addEventListener("click", () => {
+        quantityInput.value = String(Math.max(1, Number(quantityInput.value) - 1));
+      });
+      increase.addEventListener("click", () => {
+        quantityInput.value = String(Math.min(20, Number(quantityInput.value) + 1));
+      });
+      quantityInput.addEventListener("input", () => {
+        const value = Number(quantityInput.value);
+        if (value < 1) quantityInput.value = "1";
+        if (value > 20) quantityInput.value = "20";
+      });
+
+      quantity.append(quantityLabel, decrease, quantityInput, increase);
+      li.appendChild(quantity);
+    }
+
     list.appendChild(li);
   });
 }

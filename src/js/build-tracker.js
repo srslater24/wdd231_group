@@ -19,6 +19,53 @@ const itemRarity = document.getElementById("item-rarity");
 const itemSort = document.getElementById("item-sort");
 const maxItems = 4;
 
+function getSelectedItemSelections() {
+  return [...itemList.querySelectorAll('input[name="items"]:checked')].map(
+    (input) => {
+      const li = input.closest("li");
+      const quantityInput = li.querySelector(".quantity-input");
+      return {
+        name: input.value,
+        quantity: Math.max(1, Math.min(20, Number(quantityInput?.value) || 1)),
+      };
+    },
+  );
+}
+
+function resetItemQuantities() {
+  itemList.querySelectorAll(".quantity-input").forEach((input) => {
+    input.value = "1";
+  });
+  itemList.querySelectorAll(".item-quantity").forEach((control) => {
+    control.hidden = true;
+  });
+}
+
+function getSurvivorDescription(survivor) {
+  const getStat = (value) => {
+    if (value == null) return "";
+    if (typeof value === "object" && "$numberDecimal" in value) {
+      return String(value.$numberDecimal);
+    }
+    return String(value);
+  };
+
+  const stats = [
+    ["Health", getStat(survivor.health)],
+    ["Damage", getStat(survivor.damage)],
+    ["Armor", getStat(survivor.armor)],
+    ["Speed", getStat(survivor.speed)],
+  ].filter(([, value]) => value);
+
+  const role = survivor.type ? survivor.type + " survivor" : "Survivor";
+  return (
+    role +
+    (stats.length > 0
+      ? ": " + stats.map(([label, value]) => label + " " + value).join(" | ")
+      : "")
+  );
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -37,7 +84,11 @@ form.addEventListener("submit", (event) => {
   const formData = new FormData(form);
   const newBuild = Object.fromEntries(formData.entries());
   newBuild.survivor = [selectedSurvivor.value];
-  newBuild.items = selectedItems.map((input) => input.value);
+  newBuild.itemSelections = getSelectedItemSelections();
+  newBuild.items = newBuild.itemSelections.map((item) => item.name);
+  newBuild.itemQuantities = Object.fromEntries(
+    newBuild.itemSelections.map((item) => [item.name, item.quantity]),
+  );
   newBuild.id = Date.now().toString();
 
   const currentBuilds = getSavedBuilds();
@@ -52,6 +103,7 @@ form.addEventListener("submit", (event) => {
   updateCharacterCount();
   updateItemCount();
   updateItemList();
+  resetItemQuantities();
   shareUrl.hidden = true;
   shareStatus.textContent = "";
   trackerStatus.textContent = "Build saved on this device.";
@@ -130,7 +182,24 @@ function applySharedBuild(items, survivors) {
   const itemInputs = [...itemList.querySelectorAll('input[name="items"]')];
   validItems.forEach((entry) => {
     const input = itemInputs.find((checkbox) => checkbox.value === entry.itemName);
-    if (input) input.checked = true;
+    if (input) {
+      input.checked = true;
+      const quantityInput = input.closest("li").querySelector(".quantity-input");
+      if (quantityInput) {
+        quantityInput.closest(".item-quantity").hidden = false;
+        const linkedQuantity = params.getAll("quantity")[
+          itemNames.findIndex(
+            (name) =>
+              name.toLowerCase() === entry.itemName.toLowerCase(),
+          )
+        ];
+        const parsedQuantity = Number(linkedQuantity);
+        quantityInput.value =
+          linkedQuantity && parsedQuantity >= 1
+            ? String(Math.min(20, parsedQuantity))
+            : "1";
+      }
+    }
   });
 
   updateItemCount();
@@ -171,11 +240,14 @@ async function loadSelectableOptions() {
       getSearchName: (item) => item.itemName,
       getRarity: (item) => item.rarity || item.color,
       getRarityLabel: (item) => item.rarity || item.color,
+      getDescription: (item) =>
+        item.description || "No item description available.",
     });
     renderCheckboxList(survivorList, survivors, {
       name: "survivor",
       getValue: (survivor) => survivor.survivorName,
       getLabel: (survivor) => survivor.survivorName,
+      getDescription: getSurvivorDescription,
     });
 
     applySharedBuild(items, survivors);
@@ -214,6 +286,7 @@ document.getElementById("clear-build").addEventListener("click", () => {
     .forEach((checkbox) => {
       checkbox.checked = false;
     });
+  resetItemQuantities();
   updateItemCount();
   trackerStatus.textContent = "Selections cleared.";
 });
@@ -231,6 +304,11 @@ document.getElementById("share-build").addEventListener("click", async () => {
   url.searchParams.set("survivor", survivor.value);
   form.querySelectorAll('input[name="items"]:checked').forEach((input) => {
     url.searchParams.append("item", input.value);
+    const quantityInput = input.closest("li").querySelector(".quantity-input");
+    url.searchParams.append(
+      "quantity",
+      String(Math.max(1, Math.min(20, Number(quantityInput?.value) || 1))),
+    );
   });
 
   shareUrl.value = url.href;
@@ -248,14 +326,32 @@ document.getElementById("share-build").addEventListener("click", async () => {
 
 function loadBuild(build) {
   form.reset();
+  resetItemQuantities();
   form.elements["build-name"].value = build["build-name"] || "";
   form.elements["build-description"].value = build["build-description"] || "";
 
   const survivors = Array.isArray(build.survivor) ? build.survivor : [];
   const items = Array.isArray(build.items) ? build.items : [];
+  const itemQuantities =
+    build.itemQuantities && typeof build.itemQuantities === "object"
+      ? build.itemQuantities
+      : Object.fromEntries(
+          (Array.isArray(build.itemSelections) ? build.itemSelections : []).map(
+            (item) => [item.name, item.quantity],
+          ),
+        );
   form.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
     const values = checkbox.name === "survivor" ? survivors : items;
     checkbox.checked = values.includes(checkbox.value);
+    if (checkbox.name === "items" && checkbox.checked) {
+      const quantityInput =
+        checkbox.closest("li").querySelector(".quantity-input");
+      if (quantityInput) {
+        quantityInput.value =
+          String(Math.max(1, Math.min(20, Number(itemQuantities[checkbox.value]) || 1)));
+        quantityInput.closest(".item-quantity").hidden = false;
+      }
+    }
   });
 
   updateCharacterCount();
@@ -294,7 +390,26 @@ function renderSavedBuilds() {
     survivor.textContent = "Survivor: " + (survivorNames.join(", ") || "None");
 
     const itemList = document.createElement("p");
-    itemList.textContent = "Items: " + (itemNames.join(", ") || "None");
+    const itemQuantities =
+      build.itemQuantities && typeof build.itemQuantities === "object"
+        ? build.itemQuantities
+        : Object.fromEntries(
+            (Array.isArray(build.itemSelections) ? build.itemSelections : []).map(
+              (item) => [item.name, item.quantity],
+            ),
+          );
+    itemList.textContent =
+      "Items: " +
+      (itemNames.length
+        ? itemNames
+            .map(
+              (name) =>
+                name +
+                " x" +
+                (Math.max(1, Math.min(20, Number(itemQuantities[name]) || 1))),
+            )
+            .join(", ")
+        : "None");
 
     const loadButton = document.createElement("button");
     loadButton.type = "button";
