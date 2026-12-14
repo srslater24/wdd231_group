@@ -1,6 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bungee&family=Press+Start+2P&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bungee&family=Press+Start+2P&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
   color-scheme: light;
+
+  /* Text-based Root */
   --font-family-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-header: "Quantico", Helvetica, sans-serif;
+  --font-family-text: "Rubik", Helvetica, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
@@ -26,6 +33,11 @@
   --control-padding-block: 0.55rem;
   --control-padding-inline: 0.7rem;
   --button-padding-inline: 0.9rem;
+
+  /* Image-based Root */
+  --image-sm: 4rem;
+
+  /* Radius and border */
   --radius-sm: 0.25rem;
   --radius-control: 0.35rem;
   --radius-md: 0.4rem;
@@ -34,6 +46,8 @@
   --border-width: 1px;
   --border-width-strong: 2px;
   --focus-outline-width: 3px;
+
+  /* Color-based Root */
   --color-page: #f3f5f9;
   --color-surface: #fff;
   --color-text: #172033;
@@ -41,15 +55,17 @@
   --color-border: #cbd2df;
   --color-border-strong: #64748b;
   --color-border-subtle: #94a3b8;
-  --color-header: #132231;
+  --color-nav: #195082;
+  --color-nav-hover: #133d64;
+  --color-header: #206ab0;
   --color-header-text: #fff;
   --color-primary: #0f6b7c;
   --color-primary-hover: #0a5262;
   --color-secondary: #475569;
   --color-secondary-hover: #334155;
-  --color-theme-control: #0f6b7c;
+  --color-theme-control: #45114f;
   --color-theme-control-text: #fff;
-  --color-focus: #b45309;
+  --color-focus: #fffd90;
   --color-status-error: #9f1239;
   --color-ink: #111827;
   --color-white: #fff;
@@ -75,6 +91,8 @@
   --color-border: #2a3b45;
   --color-border-strong: #6f838d;
   --color-border-subtle: #42545d;
+  --color-nav: #0b1217;
+  --color-nav-hover: #0a2136;
   --color-header: #0b1217;
   --color-header-text: #f2f4f2;
   --color-primary: #0f6b7c;

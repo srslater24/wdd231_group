@@ -86,10 +86,14 @@ export function renderCheckboxList(
     li.append(checkbox, label);
 
     if (getDescription) {
+      const descriptionDetails = document.createElement("details");
+      descriptionDetails.className = "option-description";
+      const descriptionSummary = document.createElement("summary");
+      descriptionSummary.textContent = "Show description";
       const description = document.createElement("p");
-      description.className = "option-description";
       description.textContent = getDescription(entry);
-      li.appendChild(description);
+      descriptionDetails.append(descriptionSummary, description);
+      li.appendChild(descriptionDetails);
     }
 
     if (name === "items") {

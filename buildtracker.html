@@ -21,7 +21,9 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
       <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
+        <a href="index.html" aria-current="page" class="home-page-link">
+          <img class="home-page-icon" src="/src/data/images/ror2_icon.webp" alt="Home Page Icon">
+        </a>
         <a href="articles.html">Articles</a>
         <a href="imagegallery.html">Gallery</a>
         <a href="about.html">About</a>
@@ -37,48 +39,58 @@
       </p>
       <section id="build-tracker" aria-labelledby="build-heading" aria-busy="true">
         <h3 id="build-heading">Create a build</h3>
-        <form id="build-form">
-          <fieldset>
-            <legend>Build details</legend>
-            <label for="build-name">Build name</label>
-            <input type="text" id="build-name" name="build-name" maxlength="60" required />
-            <label for="build-description">Description (150 characters maximum)</label>
-            <textarea id="build-description" name="build-description" maxlength="150" required></textarea>
-            <small id="charCounter">150 characters remaining</small>
-          </fieldset>
+        <div id="build-workspace">
+          <form id="build-form">
+            <fieldset>
+              <legend>Build details</legend>
+              <label for="build-name">Build name</label>
+              <input type="text" id="build-name" name="build-name" maxlength="60" required />
+              <label for="build-description">Description (150 characters maximum)</label>
+              <textarea id="build-description" name="build-description" maxlength="150" required></textarea>
+              <small id="charCounter">150 characters remaining</small>
+            </fieldset>
 
-          <fieldset>
-            <legend>Choose one survivor</legend>
-            <ul id="survivor-list" class="item-list"></ul>
-          </fieldset>
+            <fieldset>
+              <legend>Choose one survivor</legend>
+              <ul id="survivor-list" class="item-list"></ul>
+            </fieldset>
 
-          <fieldset>
-            <legend>Choose up to four items</legend>
-            <label for="item-search">Search items</label>
-            <input id="item-search" type="search" />
-            <label for="item-rarity">Filter by rarity</label>
-            <select id="item-rarity">
-              <option value="">All rarities</option>
-            </select>
-            <label for="item-sort">Sort items</label>
-            <select id="item-sort">
-              <option value="asc">A–Z</option>
-              <option value="desc">Z–A</option>
-              <option value="rarity">Rarity (A–Z)</option>
-            </select>
-            <ul id="item-list" class="item-list"></ul>
-            <p id="item-count" aria-live="polite">0 items selected</p>
-            <p id="item-filter-status" role="status" aria-live="polite"></p>
-          </fieldset>
+            <fieldset>
+              <legend>Choose up to four items</legend>
+              <label for="item-search">Search items</label>
+              <input id="item-search" type="search" />
+              <label for="item-rarity">Filter by rarity</label>
+              <select id="item-rarity">
+                <option value="">All rarities</option>
+              </select>
+              <label for="item-sort">Sort items</label>
+              <select id="item-sort">
+                <option value="asc">A–Z</option>
+                <option value="desc">Z–A</option>
+                <option value="rarity">Rarity (A–Z)</option>
+              </select>
+              <ul id="item-list" class="item-list"></ul>
+              <nav id="item-pagination" class="item-pagination" aria-label="Item pages">
+                <button id="item-previous-page" type="button" disabled>Previous</button>
+                <span id="item-page-status" aria-live="polite"></span>
+                <button id="item-next-page" type="button" disabled>Next</button>
+              </nav>
+              <p id="item-count" aria-live="polite">0 items selected</p>
+              <p id="item-filter-status" role="status" aria-live="polite"></p>
+            </fieldset>
 
-          <button type="submit">Save build</button>
-          <button id="clear-build" type="button">Clear selections</button>
-          <button id="share-build" type="button">Create share link</button>
-          <label for="share-url">Shareable build link</label>
-          <input id="share-url" type="url" readonly hidden />
-          <p id="share-status" role="status" aria-live="polite"></p>
-          <p id="tracker-status" role="status" aria-live="polite">Loading survivors and items…</p>
-        </form>
+            <p id="tracker-status" role="status" aria-live="polite">Loading survivors and items…</p>
+          </form>
+
+          <aside id="build-actions" aria-label="Build actions">
+            <button type="submit" form="build-form">Save build</button>
+            <button id="clear-build" type="button">Clear selections</button>
+            <button id="share-build" type="button">Create share link</button>
+            <label for="share-url">Shareable build link</label>
+            <input id="share-url" type="url" readonly hidden />
+            <p id="share-status" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
 
         <section aria-labelledby="saved-builds-heading">
           <h3 id="saved-builds-heading">Saved builds</h3>

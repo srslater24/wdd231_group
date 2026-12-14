@@ -17,7 +17,13 @@ const shareUrl = document.getElementById("share-url");
 const itemSearch = document.getElementById("item-search");
 const itemRarity = document.getElementById("item-rarity");
 const itemSort = document.getElementById("item-sort");
+const itemPagination = document.getElementById("item-pagination");
+const itemPageStatus = document.getElementById("item-page-status");
+const previousItemPage = document.getElementById("item-previous-page");
+const nextItemPage = document.getElementById("item-next-page");
 const maxItems = 4;
+const itemsPerPage = 12;
+let currentItemPage = 1;
 
 function getSelectedItemSelections() {
   return [...itemList.querySelectorAll('input[name="items"]:checked')].map(
@@ -142,25 +148,42 @@ function updateItemList() {
     return direction * first.dataset.name.localeCompare(second.dataset.name);
   });
 
-  let visibleCount = 0;
+  const matchingItems = [];
   items.forEach((item) => {
     const matchesName = item.dataset.name.includes(searchTerm);
     const matchesRarity =
       !selectedRarity || item.dataset.rarity === selectedRarity;
-    item.hidden = !matchesName || !matchesRarity;
-    if (!item.hidden) visibleCount += 1;
+    if (matchesName && matchesRarity) matchingItems.push(item);
     itemList.appendChild(item);
   });
 
+  const pageCount = Math.max(1, Math.ceil(matchingItems.length / itemsPerPage));
+  currentItemPage = Math.min(currentItemPage, pageCount);
+  const startIndex = (currentItemPage - 1) * itemsPerPage;
+  const pageItems = new Set(
+    matchingItems.slice(startIndex, startIndex + itemsPerPage),
+  );
+  items.forEach((item) => {
+    item.hidden = !pageItems.has(item);
+  });
+
+  itemPagination.hidden = pageCount <= 1;
+  itemPageStatus.textContent = "Page " + currentItemPage + " of " + pageCount;
+  previousItemPage.disabled = currentItemPage <= 1;
+  nextItemPage.disabled = currentItemPage >= pageCount;
   itemFilterStatus.textContent =
-    visibleCount === 0 && items.length > 0 ? "No items match these filters." : "";
+    matchingItems.length === 0 && items.length > 0
+      ? "No items match these filters."
+      : "";
 }
 
 function applySharedBuild(items, survivors) {
   const params = new URLSearchParams(window.location.search);
   const survivorName = params.get("survivor");
   const itemNames = params.getAll("item");
-  if (!survivorName && itemNames.length === 0) return;
+  const buildName = params.get("name");
+  if (buildName) form.elements["build-name"].value = buildName;
+  if (!survivorName && itemNames.length === 0 && !buildName) return;
 
   const survivor = survivors.find(
     (entry) =>
@@ -212,7 +235,10 @@ function applySharedBuild(items, survivors) {
   } else if (validItems.length < itemNames.length) {
     trackerStatus.textContent = "Some items in this link were not recognized.";
   } else {
-    trackerStatus.textContent = "Shared build loaded from the link.";
+    trackerStatus.textContent =
+      survivorName || itemNames.length
+        ? "Shared build loaded from the link."
+        : "Build name loaded from the link.";
   }
 }
 
@@ -276,9 +302,26 @@ itemList.addEventListener("change", (event) => {
   updateItemCount();
 });
 
-itemSearch.addEventListener("input", updateItemList);
-itemRarity.addEventListener("change", updateItemList);
-itemSort.addEventListener("change", updateItemList);
+itemSearch.addEventListener("input", () => {
+  currentItemPage = 1;
+  updateItemList();
+});
+itemRarity.addEventListener("change", () => {
+  currentItemPage = 1;
+  updateItemList();
+});
+itemSort.addEventListener("change", () => {
+  currentItemPage = 1;
+  updateItemList();
+});
+previousItemPage.addEventListener("click", () => {
+  currentItemPage = Math.max(1, currentItemPage - 1);
+  updateItemList();
+});
+nextItemPage.addEventListener("click", () => {
+  currentItemPage += 1;
+  updateItemList();
+});
 
 document.getElementById("clear-build").addEventListener("click", () => {
   form
@@ -301,6 +344,10 @@ document.getElementById("share-build").addEventListener("click", async () => {
 
   const url = new URL(window.location.href);
   url.search = "";
+  url.searchParams.set(
+    "name",
+    form.elements["build-name"].value.trim() || "Untitled build",
+  );
   url.searchParams.set("survivor", survivor.value);
   form.querySelectorAll('input[name="items"]:checked').forEach((input) => {
     url.searchParams.append("item", input.value);
@@ -316,7 +363,8 @@ document.getElementById("share-build").addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(url.href);
-    shareStatus.textContent = "Build link copied. It includes the selected survivor and items.";
+    shareStatus.textContent =
+      "Named build link copied. It includes the build name, selected survivor, items, and quantities.";
   } catch {
     shareStatus.textContent = "Your link is ready in the field above. Select and copy it.";
     shareUrl.focus();
