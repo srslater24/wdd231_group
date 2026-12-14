@@ -12,13 +12,16 @@
     <link rel="stylesheet" href="/src/css/tokens.css" />
     <link rel="stylesheet" href="/src/css/base.css" />
     <link rel="stylesheet" href="/src/css/layout.css" />
+    <link rel="stylesheet" href="/src/css/home-page.css" />
     <title>Risk of Rain 2 Fan Site | WDD231 Group</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
       <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
+        <a href="index.html" aria-current="page" class="home-page-link">
+          <img class="home-page-icon" src="/src/data/images/ror2_icon.webp" alt="Home Page Icon">
+        </a>
         <a href="articles.html">Articles</a>
         <a href="imagegallery.html">Gallery</a>
         <a href="about.html">About</a>
@@ -30,7 +33,55 @@
     </header>
     <main id="main-content">
       <h2>Explore the game</h2>
-      <p class="description">Learn about survivors and items, browse the gallery, and create a build for your next run in this unofficial student fan site.</p>
+      <p class="subheader">Learn about survivors and items, browse the gallery, and create 
+        a build for your next run in this unofficial student fan site.</p>
+      <h2>Game Summary</h2>
+      <p class="summary">
+        Risk of Rain 2, the sequel to Risk of Rain, is a 3D PvE indie roguelike. The player's 
+        objective is to defeat the inhabitants of the planet, Petrichor V, in order to obtain 
+        money to open chests and gather powerful items. These items are the key to powering up 
+        enough to defeat the final boss.<br><br>
+        A wide selection of characters (dubbed "Survivors") are available, each with their own 
+        unique playstyles and powers. Most are locked behind various challenges within the game. 
+        Struggling with a challenge? No sweat! The <a href="articles.html">Articles</a> page holds 
+        several tips on the more difficulty challenges present.<br>
+        Overall, Risk of Rain 2 is a widely-beloved roguelike with an appeal to all kinds of 
+        players. 
+      </p>
+      <h2>Pages</h2> <!-- Page Grid -->
+      <section id="pages-summary-container">
+        <a href="articles.html">
+          <article class="page-summary">
+            <h3>Articles</h3>
+            <img src="/src/data/images/Commando_Articles.png" alt="Commando reading an article">
+            <p>Browse articles regarding the game, as well as 
+              finding help on difficulty challenges</p>
+          </article>
+        </a>
+        <a href="imagegallery.html">
+          <article class="page-summary">
+            <h3>Gallery</h3>
+            <img src="/src/data/images/Captain_Gallery.png" alt="Captain viewing the gallery">
+            <p>Browse various images including but not limited 
+              to screenshots, fanart, and charts</p>
+          </article>
+        </a>
+        <a href="about.html">
+          <article class="page-summary">
+            <h3>About</h3>
+            <img src="/src/data/images/Scrap_About.png" alt="Several Risk of Rain 2 items">
+            <p>Look at the specifics of our goals regarding this project as a whole</p>
+          </article>
+        </a>
+        <a href="buildtracker.html">
+          <article class="page-summary">
+            <h3>Build Creator</h3>
+            <img src="/src/data/images/Engineer_Builder.png" alt="Engineer looking in a toolbox">
+            <p>Input values for survivor and items to create a blueprint for a 
+              past build or a hypothetical build</p>
+          </article>
+        </a>
+      </section>
     </main>
     <footer>
       Footer

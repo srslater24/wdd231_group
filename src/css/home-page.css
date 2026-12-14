@@ -1,0 +1,33 @@
+.subheader {
+    text-align: center;
+}
+
+#pages-summary-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    
+    a {
+        color: var(--color-ink);
+        text-decoration: none;
+    }
+}
+
+.page-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: var(--item-min-width);
+    min-height: 20rem;
+    border: 3px solid var(--color-ink);
+    text-align: center;
+
+    img {
+        max-width: 9rem;
+    }
+    h3, p {
+        margin: 8px 0px;
+    }
+}

@@ -9,26 +9,37 @@ nav {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
+  background-color: var(--color-nav);
   gap: var(--space-sm);
-  padding: var(--space-lg);
+  padding: var(--space-sm);
 }
 
 nav a {
-  padding: var(--space-sm) var(--space-md);
+  padding: 22px;
+  font-weight: bold;
   border-radius: var(--radius-sm);
   color: var(--color-header-text);
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+}
+
+.home-page-link {
+  padding: 0px 10px;
 }
 
 nav a:hover,
 nav a:focus-visible {
   color: var(--color-focus);
+  background-color: var(--color-nav-hover);
+}
+
+.home-page-icon {
+  max-width: var(--image-sm);
 }
 
 h1,
 h2 {
   text-align: center;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-header);
 }
 
 h1 {
@@ -48,7 +59,7 @@ main {
 }
 
 p {
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-text);
 }
 
 footer {
