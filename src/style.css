@@ -1,8 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bungee&family=Press+Start+2P&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bungee&family=Press+Start+2P&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
-    --primary-color: blue;
-    --secondary-color: green;
-    --header-font: Arial, Helvetica, sans-serif;
-    --primary-font: Arial, Helvetica, sans-serif;
+    --primary-color: rgb(32, 106, 176);
+    --secondary-color: rgb(69, 17, 79);
+    --tertiary-color: rgb(255, 253, 144);
+    --header-font: "Quantico", Helvetica, sans-serif;
+    --primary-font: "Rubik", Helvetica, sans-serif;
 }
 
 nav {
@@ -14,6 +18,7 @@ nav {
     a {
         color: white;
         text-decoration: none;
+        font-family: var(--primary-font);
     }
 }
 
