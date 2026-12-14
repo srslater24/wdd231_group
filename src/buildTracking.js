@@ -84,7 +84,9 @@ function updateItemList() {
     }
 
     const sortDirection = itemSort.value === 'desc' ? -1 : 1;
-    return sortDirection * first.dataset.name.localeCompare(second.dataset.name);
+    return (
+      sortDirection * first.dataset.name.localeCompare(second.dataset.name)
+    );
   });
 
   items.forEach((item) => {
